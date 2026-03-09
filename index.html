@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://formspree.io; img-src 'self' data:; form-action https://formspree.io">
+<title>Antonio Santovito — AI Solution Architect</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --g:#00ff41;--gd:#00cc33;--gdk:#1a6b1a;--sep:#0a2e0a;
+  --cy:#00ffff;--am:#ffb000;--wh:#d4d4d4;--bg:#060a06;--card:#0b130b;
+  --glow:0 0 8px #00ff41,0 0 20px #00cc33;
+  --glowcy:0 0 8px #00ffff,0 0 20px #00cccc;
+  --glowam:0 0 8px #ffb000,0 0 16px #cc8800;
+}
+html,body{background:var(--bg);color:var(--g);font-family:'Courier New',monospace;font-size:14px;min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.05) 2px,rgba(0,0,0,.05) 4px);pointer-events:none;z-index:9999}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-thumb{background:var(--gdk)}
+
+/* NAV */
+#nav{position:sticky;top:0;z-index:100;background:var(--bg);border-bottom:1px solid var(--sep);display:flex;align-items:center;padding:0 24px;overflow-x:auto;white-space:nowrap}
+.dots{display:flex;gap:6px;padding:14px 0;margin-right:20px;flex-shrink:0}
+.dot{width:12px;height:12px;border-radius:50%}
+#nav-prompt{color:var(--cy);font-size:12px;margin-right:20px;flex-shrink:0;text-shadow:var(--glowcy)}
+.nav-btn{background:transparent;border:none;color:var(--gdk);font-family:inherit;font-size:12px;padding:16px 12px;cursor:pointer;border-bottom:2px solid transparent;transition:all .2s;letter-spacing:1px;white-space:nowrap}
+.nav-btn.active{color:var(--g);border-bottom-color:var(--g);text-shadow:var(--glow)}
+
+/* MAIN */
+#main{max-width:900px;margin:0 auto;padding:0 24px 80px}
+
+/* SECTION */
+.section{padding:36px 0;border-top:1px solid var(--sep)}
+.section:first-child{border-top:none}
+.sec-cmd{color:var(--gd);font-size:12px;margin-bottom:10px}
+.sec-cmd span{color:var(--am)}
+.sec-title{font-size:clamp(20px,5vw,30px);font-weight:bold;color:var(--g);text-shadow:var(--glow);letter-spacing:3px;border-left:3px solid var(--g);padding-left:16px;margin-bottom:28px}
+
+/* ABOUT */
+#about-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media(max-width:580px){#about-grid{grid-template-columns:1fr}}
+#typewriter{font-size:clamp(13px,3.2vw,17px);color:var(--g);min-height:52px;line-height:1.7;margin-bottom:16px}
+#typewriter .tw-cy{color:var(--cy)}
+.cursor{animation:blink 1s step-end infinite}
+.about-text{color:var(--wh);font-size:13px;line-height:1.85;margin-bottom:12px}
+.about-dim{color:var(--gdk);font-size:12px;line-height:1.8}
+.info-card{border:1px solid var(--gdk);background:var(--card);padding:20px;font-size:13px}
+.info-row{display:flex;gap:10px;margin-bottom:10px;align-items:flex-start}
+.info-key{color:var(--gdk);width:80px;flex-shrink:0;font-size:12px}
+.info-val{color:var(--wh);line-height:1.5}
+.info-val.cyan{color:var(--cy)}
+.info-val.green{color:var(--g)}
+
+/* SKILLS */
+.skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+@media(max-width:580px){.skills-grid{grid-template-columns:1fr}}
+.skill-item{margin-bottom:22px}
+.skill-header{display:flex;justify-content:space-between;margin-bottom:6px}
+.skill-name{color:var(--g);font-weight:bold;font-size:13px;text-shadow:var(--glow)}
+.skill-pct{color:var(--gd);font-size:12px}
+.skill-track{background:#0d1f0d;height:6px;border-radius:3px;overflow:hidden;border:1px solid var(--gdk)}
+.skill-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--gdk),var(--g));box-shadow:var(--glow);width:0;transition:width .05s linear}
+.skill-tags{color:var(--gdk);font-size:11px;margin-top:5px}
+
+/* EXPERIENCE */
+.exp-item{border:1px solid var(--gdk);background:var(--card);padding:20px;margin-bottom:14px;position:relative}
+.exp-item.current{border-color:var(--g);box-shadow:0 0 12px rgba(0,255,65,.08)}
+.exp-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.exp-role{color:var(--g);font-weight:bold;font-size:14px;text-shadow:var(--glow)}
+.exp-badge{font-size:10px;padding:2px 8px;border:1px solid var(--cy);color:var(--cy);white-space:nowrap;flex-shrink:0}
+.exp-badge.done{border-color:var(--gdk);color:var(--gdk)}
+.exp-company{color:var(--cy);font-size:12px;margin-bottom:4px}
+.exp-period{color:var(--gdk);font-size:11px;margin-bottom:12px}
+.exp-desc{color:var(--wh);font-size:12px;line-height:1.75}
+.exp-desc li{margin-bottom:6px;padding-left:16px;position:relative}
+.exp-desc li::before{content:'▸';position:absolute;left:0;color:var(--g)}
+.exp-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
+.exp-tag{font-size:10px;border:1px solid var(--gdk);padding:2px 7px;color:var(--gd)}
+
+/* PROJECTS */
+.proj-card{border:1px solid var(--gdk);background:var(--card);padding:16px 20px;margin-bottom:12px;cursor:pointer;transition:all .2s}
+.proj-card.open{border-color:var(--g);background:#0d1a0d;box-shadow:0 0 16px var(--gdk)}
+.proj-header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.proj-name{color:var(--g);font-weight:bold;font-size:14px}
+.proj-card.open .proj-name{text-shadow:var(--glow)}
+.proj-status{font-size:10px;padding:2px 8px;border:1px solid;white-space:nowrap;flex-shrink:0}
+.proj-status.act{border-color:var(--cy);color:var(--cy)}
+.proj-status.done{border-color:var(--gdk);color:var(--gdk)}
+.proj-body{display:none;margin-top:14px}
+.proj-card.open .proj-body{display:block}
+.proj-link{color:var(--am);font-size:11px;margin-bottom:8px;text-shadow:var(--glowam)}
+.proj-desc{color:var(--wh);font-size:13px;line-height:1.75;margin-bottom:12px}
+.proj-tags{display:flex;flex-wrap:wrap;gap:6px}
+.proj-tag{font-size:11px;border:1px solid var(--gdk);padding:2px 8px;color:var(--gd)}
+
+/* CERTIFICATIONS */
+.cert-list{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:580px){.cert-list{grid-template-columns:1fr}}
+.cert-card{border:1px solid var(--gdk);background:var(--card);padding:16px}
+.cert-title{color:var(--g);font-weight:bold;font-size:13px;margin-bottom:4px;text-shadow:var(--glow)}
+.cert-issuer{color:var(--cy);font-size:12px;margin-bottom:4px}
+.cert-date{color:var(--gdk);font-size:11px;margin-bottom:8px}
+.cert-score{color:var(--am);font-size:11px}
+
+/* CONTACT */
+.contact-sub{color:var(--gd);font-size:13px;margin-bottom:28px}
+.form-wrap{max-width:520px}
+.field-group{margin-bottom:22px}
+.field-label{color:var(--gdk);font-size:12px;margin-bottom:8px}
+.field-label span{color:var(--am)}
+.field-input,.field-ta{background:transparent;border:none;border-bottom:1px solid var(--gdk);color:var(--g);font-family:inherit;font-size:14px;padding:8px 0;width:100%;outline:none;caret-color:var(--g);transition:border-color .2s,box-shadow .2s}
+.field-input:focus,.field-ta:focus{border-bottom-color:var(--g);box-shadow:0 2px 0 var(--g)}
+.field-ta{resize:none;display:block}
+.field-input::placeholder,.field-ta::placeholder{color:var(--gdk);font-family:inherit}
+#send-btn{background:transparent;border:1px solid var(--g);color:var(--g);font-family:inherit;font-size:13px;padding:10px 28px;cursor:pointer;text-shadow:var(--glow);box-shadow:var(--glow);letter-spacing:2px;transition:all .2s}
+#send-btn:hover{background:var(--g);color:var(--bg)}
+.contact-socials{margin-top:28px;padding-top:22px;border-top:1px solid var(--sep);display:flex;flex-direction:column;gap:12px}
+.social-row{font-size:13px;color:var(--gd);display:flex;gap:10px;align-items:center}
+.social-row span{color:var(--gdk);font-size:12px}
+#sent-msg{border:1px solid var(--g);padding:24px;text-align:center;display:none}
+#sent-msg h3{color:var(--g);font-size:20px;text-shadow:var(--glow);margin-bottom:8px}
+#sent-msg p{color:var(--gd);font-size:13px}
+
+/* EDU */
+.edu-item{border:1px solid var(--gdk);background:var(--card);padding:16px 20px;margin-bottom:12px}
+.edu-title{color:var(--g);font-weight:bold;font-size:14px;margin-bottom:4px}
+.edu-inst{color:var(--cy);font-size:12px;margin-bottom:3px}
+.edu-period{color:var(--gdk);font-size:11px}
+.edu-note{color:var(--wh);font-size:12px;margin-top:8px;line-height:1.6}
+
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="dots">
+    <div class="dot" style="background:#ff5f57"></div>
+    <div class="dot" style="background:#ffbd2e"></div>
+    <div class="dot" style="background:#28c840"></div>
+  </div>
+  <div id="nav-prompt">antonio@devportfolio :~$</div>
+  <button class="nav-btn active" data-target="about">$ about</button>
+  <button class="nav-btn" data-target="skills">$ skills</button>
+  <button class="nav-btn" data-target="experience">$ experience</button>
+  <button class="nav-btn" data-target="projects">$ projects</button>
+  <button class="nav-btn" data-target="education">$ education</button>
+  <button class="nav-btn" data-target="contact">$ contact</button>
+</nav>
+
+<div id="main">
+
+  <!-- ABOUT -->
+  <div class="section" id="about">
+    <div class="sec-cmd"><span>$ </span>cat about.txt</div>
+    <div class="sec-title">&gt; ABOUT ME</div>
+    <div id="about-grid">
+      <div>
+        <div id="typewriter"><span class="cursor">█</span></div>
+        <p class="about-text">AI Solution Architect con solido background nello sviluppo software e specializzazione in Agentic AI, automazione intelligente e integrazione di sistemi AI enterprise.</p>
+        <p class="about-text">Esperienza in progetti europei su piattaforme AI complesse, microservizi e workflow intelligenti, con focus su soluzioni scalabili, sicure e privacy-first.</p>
+        <p class="about-dim">Orientato alla progettazione end-to-end di sistemi AI pronti per la produzione e al valore reale per il business.</p>
+      </div>
+      <div class="info-card">
+        <div class="info-row"><span class="info-key">Nome:</span><span class="info-val">Antonio Santovito</span></div>
+        <div class="info-row"><span class="info-key">Ruolo:</span><span class="info-val green">R&amp;D Senior Software Engineer</span></div>
+        <div class="info-row"><span class="info-key">Azienda:</span><span class="info-val">Fincons Group</span></div>
+        <div class="info-row"><span class="info-key">Location:</span><span class="info-val">Andria, Puglia 🇮🇹</span></div>
+        <div class="info-row"><span class="info-key">Email:</span><span class="info-val"><a href="mailto:antoniosantovito38@gmail.com" style="color:var(--am);text-decoration:none;text-shadow:var(--glowam)">antoniosantovito38@gmail.com</a></span></div>
+        <div class="info-row"><span class="info-key">Tel:</span><span class="info-val">(+39) 3207521956</span></div>
+        <div class="info-row"><span class="info-key">Status:</span><span class="info-val cyan">🟢 Available for projects</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SKILLS -->
+  <div class="section" id="skills">
+    <div class="sec-cmd"><span>$ </span>./skills.sh --verbose</div>
+    <div class="sec-title">&gt; TECHNICAL SKILLS</div>
+    <div class="skills-grid" id="skills-list">
+      <div>
+        <div class="skill-item" data-pct="93">
+          <div class="skill-header"><span class="skill-name">AI & Agentic Systems</span><span class="skill-pct">0%</span></div>
+          <div class="skill-track"><div class="skill-fill"></div></div>
+          <div class="skill-tags">Agentic AI · LLM · AI Automation · n8n · MCP</div>
+        </div>
+        <div class="skill-item" data-pct="88">
+          <div class="skill-header"><span class="skill-name">Frontend Development</span><span class="skill-pct">0%</span></div>
+          <div class="skill-track"><div class="skill-fill"></div></div>
+          <div class="skill-tags">React · Angular · Next.js · TypeScript · HTML5/CSS/SASS</div>
+        </div>
+        <div class="skill-item" data-pct="82">
+          <div class="skill-header"><span class="skill-name">Backend & Microservizi</span><span class="skill-pct">0%</span></div>
+          <div class="skill-track"><div class="skill-fill"></div></div>
+          <div class="skill-tags">Python · Node.js · Java · Spring · REST · RabbitMQ · NiFi</div>
+        </div>
+      </div>
+      <div>
+        <div class="skill-item" data-pct="78">
+          <div class="skill-header"><span class="skill-name">AI Security</span><span class="skill-pct">0%</span></div>
+          <div class="skill-track"><div class="skill-fill"></div></div>
+          <div class="skill-tags">AI Hacking · Prompt Injection · Data Leakage · Privacy-first</div>
+        </div>
+        <div class="skill-item" data-pct="75">
+          <div class="skill-header"><span class="skill-name">DevOps & Infrastructure</span><span class="skill-pct">0%</span></div>
+          <div class="skill-track"><div class="skill-fill"></div></div>
+          <div class="skill-tags">Docker · Kubernetes · Git · CI/CD · Linux</div>
+        </div>
+        <div class="skill-item" data-pct="70">
+          <div class="skill-header"><span class="skill-name">Data & AI Engineering</span><span class="skill-pct">0%</span></div>
+          <div class="skill-track"><div class="skill-fill"></div></div>
+          <div class="skill-tags">Vector DB · Local AI · On-Device AI · Dashboard · Gen AI</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXPERIENCE -->
+  <div class="section" id="experience">
+    <div class="sec-cmd"><span>$ </span>cat experience.log</div>
+    <div class="sec-title">&gt; EXPERIENCE</div>
+
+    <div class="exp-item current">
+      <div class="exp-top">
+        <span class="exp-role">R&D Senior Software Engineer</span>
+        <span class="exp-badge">ATTUALE</span>
+      </div>
+      <div class="exp-company">Fincons Group — Bari, Italia</div>
+      <div class="exp-period">ottobre 2024 → Presente · 1 anno 6 mesi</div>
+      <ul class="exp-desc">
+        <li>Progettazione e integrazione di sistemi AI e workflow intelligenti in architetture a microservizi per la gestione di contenuti media.</li>
+        <li>Sviluppo di interfacce web avanzate e coordinamento tra servizi AI, orchestrazione applicativa e infrastruttura.</li>
+        <li>Collaborazione end-to-end su pipeline AI, integrazione servizi e componenti distribuiti in contesto enterprise.</li>
+      </ul>
+      <div class="exp-tags">
+        <span class="exp-tag">Next.js</span><span class="exp-tag">React</span><span class="exp-tag">TypeScript</span><span class="exp-tag">Python</span><span class="exp-tag">Agentic AI</span><span class="exp-tag">Docker</span><span class="exp-tag">Kubernetes</span><span class="exp-tag">Git</span>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-top">
+        <span class="exp-role">R&D Software Engineer — Analyst</span>
+        <span class="exp-badge done">COMPLETATO</span>
+      </div>
+      <div class="exp-company">Fincons Group — Bari, Italia</div>
+      <div class="exp-period">ottobre 2022 → ottobre 2024 · 2 anni 1 mese</div>
+      <ul class="exp-desc">
+        <li>Sviluppo dell'interfaccia utente e della logica applicativa per piattaforma europea di monitoraggio e gestione incendi boschivi (progetto SILVANUS).</li>
+        <li>Integrazione di microservizi distribuiti comunicanti tramite messaging broker e orchestrati in ambienti containerizzati.</li>
+        <li>Contributo alla realizzazione di un sistema scalabile per scenari operativi critici.</li>
+      </ul>
+      <div class="exp-tags">
+        <span class="exp-tag">Angular</span><span class="exp-tag">HTML5</span><span class="exp-tag">CSS</span><span class="exp-tag">JavaScript</span><span class="exp-tag">MQTT</span><span class="exp-tag">RabbitMQ</span><span class="exp-tag">Docker</span><span class="exp-tag">Git</span>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-top">
+        <span class="exp-role">Bartender</span>
+        <span class="exp-badge done">COMPLETATO</span>
+      </div>
+      <div class="exp-company">Gaocho Restaurant — Manchester, Regno Unito 🇬🇧</div>
+      <div class="exp-period">settembre 2017 → dicembre 2021</div>
+      <ul class="exp-desc">
+        <li>Gestione del servizio al banco in ambiente ad alta affluenza, con esperienza internazionale in UK.</li>
+        <li>Ideazione di cocktail originali e attenzione alla qualità del servizio e alla soddisfazione del cliente.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- PROJECTS -->
+  <div class="section" id="projects">
+    <div class="sec-cmd"><span>$ </span>ls ./projects/</div>
+    <div class="sec-title">&gt; PROJECTS</div>
+
+    <div class="proj-card open" onclick="toggleProj(this)">
+      <div class="proj-header">
+        <span class="proj-name">MOSAIC — European AI Media Platform</span>
+        <span class="proj-status act">ACTIVE</span>
+      </div>
+      <div class="proj-body">
+        <div class="proj-link"><a href="https://www.mosaic-media.eu" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">🔗 mosaic-media.eu</a></div>
+        <p class="proj-desc">Progetto UE MOSAIC – piattaforma AI multilingue e multimodale per la gestione e analisi di contenuti media. Sviluppo di interfacce web avanzate e integrazione di servizi AI in architetture a microservizi. Sistema centralizzato per il mercato europeo dei contenuti media basato su AI.</p>
+        <div class="proj-tags">
+          <span class="proj-tag">Next.js</span><span class="proj-tag">React</span><span class="proj-tag">TypeScript</span><span class="proj-tag">Python</span><span class="proj-tag">Agentic AI</span><span class="proj-tag">RDF/Turtle</span><span class="proj-tag">SHACL</span><span class="proj-tag">Microservizi</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj-card" onclick="toggleProj(this)">
+      <div class="proj-header">
+        <span class="proj-name">SILVANUS — Wildfire Management Platform</span>
+        <span class="proj-status done">COMPLETED</span>
+      </div>
+      <div class="proj-body">
+        <div class="proj-link"><a href="https://www.silvanus-project.eu" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">🔗 silvanus-project.eu</a></div>
+        <p class="proj-desc">Progetto UE SILVANUS – piattaforma tecnologica integrata per il monitoraggio e la gestione degli incendi boschivi. Sviluppo UI e integrazioni con microservizi distribuiti orchestrati tramite messaging broker in ambienti containerizzati.</p>
+        <div class="proj-tags">
+          <span class="proj-tag">Angular</span><span class="proj-tag">HTML5/CSS</span><span class="proj-tag">JavaScript</span><span class="proj-tag">RabbitMQ</span><span class="proj-tag">MQTT</span><span class="proj-tag">Docker</span><span class="proj-tag">Kubernetes</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EDUCATION -->
+  <div class="section" id="education">
+    <div class="sec-cmd"><span>$ </span>cat education.txt</div>
+    <div class="sec-title">&gt; EDUCATION & CERTS</div>
+
+    <div class="edu-item">
+      <div class="edu-title">Laurea in Ingegneria Informatica</div>
+      <div class="edu-inst">Università Mercatorum — Roma, Italia</div>
+      <div class="edu-period">settembre 2021 → ottobre 2023</div>
+      <div class="edu-note">Campo di studio: Sviluppo e analisi di software e applicazioni</div>
+    </div>
+
+    <div style="color:var(--gdk);font-size:11px;letter-spacing:2px;margin:20px 0 10px;border-left:3px solid var(--gdk);padding-left:10px">// CERTIFICATIONS</div>
+
+    <div class="edu-item">
+      <div class="edu-title">Certificazione AI Solution Architect</div>
+      <div class="edu-inst">Digital Coach</div>
+      <div class="edu-period">settembre 2024 → novembre 2025 · Votazione: 96/100 🏆</div>
+      <div class="edu-note">Percorso specialistico su progettazione di soluzioni AI, Agentic AI, automazione intelligente, sicurezza dei sistemi AI e utilizzo di LLM in ambienti cloud e locali. Orchestrazione di workflow AI e integrazione in architetture enterprise.</div>
+    </div>
+
+    <div class="edu-item">
+      <div class="edu-title">Frontend Developer Certification</div>
+      <div class="edu-inst">EPICODE Institute of Technology</div>
+      <div class="edu-period">giugno 2022</div>
+      <div class="edu-note">Formazione pratica su sviluppo web moderno: HTML, CSS, JavaScript, React, versionamento. Realizzazione di applicazioni front-end responsive con integrazione API.</div>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="section" id="contact">
+    <div class="sec-cmd"><span>$ </span>cat contact.md</div>
+    <div class="sec-title">&gt; GET IN TOUCH</div>
+    <p class="contact-sub">Available for freelance projects, consulting and full-time opportunities.</p>
+    <div class="form-wrap">
+      <form id="contact-form">
+        <div class="field-group">
+          <div class="field-label"><span>$ </span>enter name:</div>
+          <input class="field-input" name="name" id="f-name" required placeholder="Il tuo nome..." autocomplete="off" spellcheck="false">
+        </div>
+        <div class="field-group">
+          <div class="field-label"><span>$ </span>enter email:</div>
+          <input class="field-input" name="email" id="f-email" type="email" required placeholder="tuo@email.com" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="field-group">
+          <div class="field-label"><span>$ </span>enter message:</div>
+          <textarea class="field-ta" name="message" id="f-msg" rows="4" placeholder="Let's work together..."></textarea>
+        </div>
+        <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+        <button id="send-btn" type="submit">$ send_message</button>
+      </form>
+      <div id="sent-msg">
+        <h3>✓ MESSAGE SENT</h3>
+        <p>Antonio ti risponderà il prima possibile.</p>
+      </div>
+      <div class="contact-socials">
+        <div class="social-row">📧 <span><a href="mailto:antoniosantovito38@gmail.com" style="color:var(--am);text-decoration:none;text-shadow:var(--glowam)">antoniosantovito38@gmail.com</a></span></div>
+        <div class="social-row">📞 <span>(+39) 3207521956</span></div>
+        <div class="social-row">💼 <span><a href="https://www.linkedin.com/in/antonio-santovito-b72185238" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">linkedin.com/in/antonio-santovito-b72185238</a></span></div>
+        <div class="social-row">🐙 <span><a href="https://github.com/antoniosantovito94" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">github.com/antoniosantovito94</a></span></div>
+        <div class="social-row">📍 <span>Andria, Puglia, Italia</span></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+/* NAV */
+document.querySelectorAll('.nav-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const id=btn.dataset.target;
+    document.getElementById(id).scrollIntoView({behavior:'smooth'});
+    document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+  });
+});
+
+/* TYPEWRITER */
+(function(){
+  const el = document.getElementById('typewriter');
+  const l1 = "Ciao, sono Antonio Santovito.";
+  const l2 = " AI Solution Architect & R&D Engineer.";
+  let i=0, phase=1, h1='', h2='';
+  function tick(){
+    if(phase===1){
+      h1=l1.slice(0,i);
+      el.innerHTML=h1+'<span class="cursor">█</span>';
+      i++;
+      if(i>l1.length){phase=2;i=0;setTimeout(tick,300);return;}
+    } else {
+      h2=l2.slice(0,i);
+      el.innerHTML=h1+'<span class="tw-cy">'+h2+'</span><span class="cursor">█</span>';
+      i++;
+      if(i>l2.length) return;
+    }
+    setTimeout(tick, phase===1?55:38);
+  }
+  tick();
+})();
+
+/* SKILL BARS */
+(function(){
+  function animateBar(item, idx){
+    setTimeout(()=>{
+      const target=parseInt(item.dataset.pct);
+      const fill=item.querySelector('.skill-fill');
+      const pctEl=item.querySelector('.skill-pct');
+      let cur=0;
+      const iv=setInterval(()=>{
+        cur+=2;
+        if(cur>=target){cur=target;clearInterval(iv);}
+        fill.style.width=cur+'%';
+        pctEl.textContent=cur+'%';
+      },10);
+    }, idx*180);
+  }
+
+  const items=[...document.querySelectorAll('.skill-item')];
+  const seen=new Set();
+  const obs=new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting && !seen.has(entry.target)){
+        seen.add(entry.target);
+        animateBar(entry.target, seen.size-1);
+        if(seen.size===items.length) obs.disconnect();
+      }
+    });
+  },{threshold:0.2});
+
+  items.forEach(item=>obs.observe(item));
+})();
+
+/* PROJECTS */
+function toggleProj(card){
+  const wasOpen=card.classList.contains('open');
+  document.querySelectorAll('.proj-card').forEach(c=>c.classList.remove('open'));
+  if(!wasOpen) card.classList.add('open');
+}
+
+/* CONTACT */
+async function handleSubmit(e){
+  e.preventDefault();
+  const btn=document.getElementById('send-btn');
+  btn.textContent='$ sending...';
+  btn.disabled=true;
+  const form=document.getElementById('contact-form');
+  const data=new FormData(form);
+  try{
+    const res=await fetch('https://formspree.io/f/mlgpgnpw',{method:'POST',body:data,headers:{'Accept':'application/json'}});
+    if(res.ok){
+      form.style.display='none';
+      document.getElementById('sent-msg').style.display='block';
+    } else {
+      btn.textContent='$ error — retry';
+      btn.disabled=false;
+    }
+  } catch(err){
+    btn.textContent='$ error — retry';
+    btn.disabled=false;
+  }
+}
+document.getElementById('contact-form').addEventListener('submit', handleSubmit);
+
+/* ACTIVE NAV ON SCROLL */
+const secs=['about','skills','experience','projects','education','contact'];
+const navBtns={};
+document.querySelectorAll('.nav-btn').forEach(b=>{ navBtns[b.dataset.target]=b; });
+
+const observer=new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      Object.values(navBtns).forEach(b=>b.classList.remove('active'));
+      if(navBtns[entry.target.id]) navBtns[entry.target.id].classList.add('active');
+    }
+  });
+},{rootMargin:'-40% 0px -55% 0px', threshold:0});
+
+secs.forEach(id=>{
+  const el=document.getElementById(id);
+  if(el) observer.observe(el);
+});
+</script>
+</body>
+</html>
